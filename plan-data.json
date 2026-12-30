@@ -166,20 +166,28 @@
   "Three typical floors above ground (1 to 4 selectable)",
   "Floor to floor 10'-6\", 18 risers of 7\"",
   "Names Parking hall, Drawing hall, Family and dining for halls that carry no name",
-  "Ground-floor bathroom, about 6 x 5 ft: suggested use of the rear-left bay, which has no name on the ground floor plan; its door is not on the plan",
   "Door and window heights",
-  "Front designs, terrace layout, furniture, colours and street",
   "Folding door swing and bedroom door swing",
-  "Lift door position on the hall side; the lift stops at ground to top floor, the terrace is reached by stairs"
+  "Lift door position on the hall side; the lift stops at ground to top floor, the terrace is reached by stairs",
+  "Ground-floor bathroom, about 6 x 5 ft, in the unnamed rear-left bay; its door is not on the plan",
+  "Upper-floor bathrooms, about 6 x 5 ft, in the rear-left bay marked OTS 6 x 3; door added from the dressing side",
+  "Terrace garden and bar"
  ],
  "questions_for_client": [
-  "No toilet or bathroom is marked on either plan. Is the ground-floor bathroom acceptable, and where should the typical floors have theirs?",
-  "How many typical floors will be built?"
+  "Rear-left bay is marked OTS on the typical plan. Can an architect confirm it may be used as a bathroom?",
+  "How many typical floors will be built?",
+  "Plan A or Plan B for the kitchen?"
  ],
  "asset_credits": [
   "Interior light: 'apartment' HDRI, Poly Haven, CC0, via @pmndrs/assets",
   "three.js MIT",
   "three-mesh-bvh MIT",
   "glTF Transform MIT"
+ ],
+ "changes_asked_by_client": [
+  "Stairs start along the wall and turn clockwise",
+  "Plan B: kitchen beside the stairs with a small balcony gate, old kitchen area left open",
+  "Door to the bathroom on upper floors",
+  "Terrace garden and bar"
  ]
 }

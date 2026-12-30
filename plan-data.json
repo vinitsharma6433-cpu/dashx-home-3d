@@ -1,0 +1,185 @@
+{
+ "project": "DASHX AI 3D Home Studio - 20 x 54 ft home",
+ "source_plans": [
+  "Ground floor plan (GF-1 RG)",
+  "Typical floor plan (TPF-1 RG)"
+ ],
+ "units": "feet; house.glb and house.blend are in metres (1 ft = 0.3048 m)",
+ "axes": "x = left to right seen from the road, z = rear wall (0) to road (54), y = up",
+ "dimension_check": [
+  {
+   "item": "Plot width",
+   "on_plan_ft": 20,
+   "on_plan": "20'-0\"",
+   "in_model_ft": 20.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Plot depth",
+   "on_plan_ft": 54,
+   "on_plan": "54'-0\"",
+   "in_model_ft": 54.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Front forecourt depth",
+   "on_plan_ft": 8.75,
+   "on_plan": "8'-9\"",
+   "in_model_ft": 8.7,
+   "difference_inches": 0.6
+  },
+  {
+   "item": "Side gate opening",
+   "on_plan_ft": 6,
+   "on_plan": "6'-0\"",
+   "in_model_ft": 6.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Main gate opening",
+   "on_plan_ft": 10,
+   "on_plan": "10'-0\"",
+   "in_model_ft": 10.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Lift block width",
+   "on_plan_ft": 6.667,
+   "on_plan": "6'-8\"",
+   "in_model_ft": 6.7,
+   "difference_inches": 0.4
+  },
+  {
+   "item": "Lift block depth",
+   "on_plan_ft": 7.5,
+   "on_plan": "7'-6\"",
+   "in_model_ft": 7.5,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Lift shaft depth",
+   "on_plan_ft": 6,
+   "on_plan": "6'-0\"",
+   "in_model_ft": 6.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Stair block length",
+   "on_plan_ft": 12.667,
+   "on_plan": "12'-8\"",
+   "in_model_ft": 12.7,
+   "difference_inches": 0.4
+  },
+  {
+   "item": "Stair flight width",
+   "on_plan_ft": 3,
+   "on_plan": "3'-0\"",
+   "in_model_ft": 3.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Stair tread",
+   "on_plan_ft": 0.833,
+   "on_plan": "0'-10\"",
+   "in_model_ft": 0.833,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Kitchen depth",
+   "on_plan_ft": 6.583,
+   "on_plan": "6'-7\"",
+   "in_model_ft": 6.6,
+   "difference_inches": 0.2
+  },
+  {
+   "item": "Bedroom width",
+   "on_plan_ft": 12.167,
+   "on_plan": "12'-2\"",
+   "in_model_ft": 12.15,
+   "difference_inches": 0.2
+  },
+  {
+   "item": "Bedroom depth",
+   "on_plan_ft": 12,
+   "on_plan": "12'-0\"",
+   "in_model_ft": 11.95,
+   "difference_inches": 0.6
+  },
+  {
+   "item": "Dressing width",
+   "on_plan_ft": 6,
+   "on_plan": "6'-0\"",
+   "in_model_ft": 6.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Dressing length",
+   "on_plan_ft": 9,
+   "on_plan": "9'-0\"",
+   "in_model_ft": 9.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Family to hall door",
+   "on_plan_ft": 6.833,
+   "on_plan": "6'-10\"",
+   "in_model_ft": 6.8,
+   "difference_inches": 0.4
+  },
+  {
+   "item": "Balcony width",
+   "on_plan_ft": 6,
+   "on_plan": "6'-0\"",
+   "in_model_ft": 6.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Rear OTS length",
+   "on_plan_ft": 6,
+   "on_plan": "6'-0\"",
+   "in_model_ft": 6.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Rear OTS width",
+   "on_plan_ft": 3,
+   "on_plan": "3'-0\"",
+   "in_model_ft": 3.0,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Side OTS width",
+   "on_plan_ft": 2.5,
+   "on_plan": "2'-6\"",
+   "in_model_ft": 2.5,
+   "difference_inches": 0.0
+  },
+  {
+   "item": "Side OTS length",
+   "on_plan_ft": 4,
+   "on_plan": "4'-0\"",
+   "in_model_ft": 4.0,
+   "difference_inches": 0.0
+  }
+ ],
+ "assumptions_not_on_plan": [
+  "Three typical floors above ground (1 to 4 selectable)",
+  "Floor to floor 10'-6\", 18 risers of 7\"",
+  "Names Parking hall, Drawing hall, Family and dining for halls that carry no name",
+  "Ground-floor bathroom, about 6 x 5 ft: suggested use of the rear-left bay, which has no name on the ground floor plan; its door is not on the plan",
+  "Door and window heights",
+  "Front designs, terrace layout, furniture, colours and street",
+  "Folding door swing and bedroom door swing",
+  "Lift door position on the hall side; the lift stops at ground to top floor, the terrace is reached by stairs"
+ ],
+ "questions_for_client": [
+  "No toilet or bathroom is marked on either plan. Is the ground-floor bathroom acceptable, and where should the typical floors have theirs?",
+  "How many typical floors will be built?"
+ ],
+ "asset_credits": [
+  "Interior light: 'apartment' HDRI, Poly Haven, CC0, via @pmndrs/assets",
+  "three.js MIT",
+  "three-mesh-bvh MIT",
+  "glTF Transform MIT"
+ ]
+}

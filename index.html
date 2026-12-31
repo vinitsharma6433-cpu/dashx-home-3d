@@ -5,7 +5,7 @@
 <meta name="description" content="Walk inside the house in 3D: open doors, ride the lift, use the taps, gas, lights and TV, and see both front designs.">
 <link rel="canonical" href="https://vinitsharma6433-cpu.github.io/dashx-home-3d/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4202b'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='%23fff'/%3E%3C/svg%3E">
-<meta name="build" content="20261230234524">
+<meta name="build" content="20261231121647">
 <meta name="theme-color" content="#c4202b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DASHX AI">
@@ -93,6 +93,7 @@ button:focus-visible,svg:focus-visible{outline:3px solid var(--red);outline-offs
 <script type="module">
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {MeshBVH} from 'three-mesh-bvh';
 import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -465,9 +466,15 @@ const ACC=[['Black marble','#24262b',null,.22],['Green marble','#23483a',()=>sla
 const own={facade:M.facade.map,nero:M.nero.map},cache={};
 function finish(){const set=(m,q,o,key)=>{const t=q[2]?cache[key]??=q[2]():o;m.map=t;m.roughness=q[3];m.color.set(q[4]??0xffffff);m.needsUpdate=true};set(M.facade,FIN[look.fin],own.facade,'f'+look.fin);set(M.nero,ACC[look.acc],own.nero,'a'+look.acc)}
 
+// ceiling shading must not hang in the open stair and shaft holes
+M.skirt.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vL;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=position;');q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vL;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(abs(vL.y-9.985)<.01&&('+HOLES.map(h=>`(vL.x>${(h[0]-.08).toFixed(3)}&&vL.x<${(h[2]+.08).toFixed(3)}&&vL.z>${(h[1]-.08).toFixed(3)}&&vL.z<${(h[3]+.08).toFixed(3)})`).join('||')+'))discard;')};
+
 // ---------- Framed family photos (only when the page is marked for them; pictures are shown as given) ----------
-async function familyPhotos(){if(!document.querySelector('meta[name=family-photos]'))return;const L=new T.TextureLoader(),put=(n,lv,x,y,z,ry,h,back)=>L.loadAsync('family/p'+n+'.jpg').then(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const w=h*t.image.width/t.image.height,g=new T.Group(),bx=(a,b,d,m,X=0,Y=0,Z=0)=>{const o=new T.Mesh(new T.BoxGeometry(a,b,d),m);o.position.set(X,Y,Z);g.add(o)},W=back?back[0]:w+.3,Hh=back?back[1]:h+.3;bx(W+.26,Hh+.26,.12,M.woodD,0,0,.06);bx(W,Hh,.02,M.linen,0,0,.125);const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.45}));p.position.z=.14;g.add(p);g.position.set(x,y,z);g.rotation.y=ry;levels[lv].g.add(g)}).catch(()=>{});
- await Promise.all([put(3,1,7.15,7.2,11.9,Math.PI/2,3.1),put(4,1,7.15,7.2,14.8,Math.PI/2,3.1),put(5,1,19.1,5.7,22.55,-Math.PI/2,3.3,[4.7,3.7]),put(2,0,2.3,9.9,32.7,0,2.7,[2,3]),put(1,0,5.2,9.9,32.7,0,2.7,[2,3])])}
+async function familyPhotos(){if(!document.querySelector('meta[name=family-photos]'))return;const L=new T.TextureLoader(),GOLD=new T.MeshStandardMaterial({color:0xd0a04a,metalness:.82,roughness:.3,emissive:0x5a3a10,emissiveIntensity:.25}),put=(n,lv,x,y,z,ry,h,back,gold)=>L.loadAsync('family/p'+n+'.jpg').then(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const w=h*t.image.width/t.image.height,g=new T.Group(),bx=(a,b,d,m,X=0,Y=0,Z=0)=>{const o=new T.Mesh(new T.BoxGeometry(a,b,d),m);o.position.set(X,Y,Z);g.add(o)},W=back?back[0]:w+.3,Hh=back?back[1]:h+.3;if(gold){const rr=(w0,h0,b,d,z0)=>{const q=(a,c,o)=>(o.moveTo(-a,-c),o.lineTo(a,-c),o.lineTo(a,c),o.lineTo(-a,c),o.closePath(),o),sh=q(w0/2+b,h0/2+b,new T.Shape());sh.holes.push(q(w0/2,h0/2,new T.Path()));const e=new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:.03,bevelThickness:.04,bevelSegments:3}),o=new T.Mesh(e,GOLD);o.position.z=z0;g.add(o)};
+  bx(W+.1,Hh+.1,.1,M.linen,0,0,.085);rr(W,Hh,.2,.12,.03);rr(w+.05,h+.05,.035,.012,.12);
+  const sp=[],ad=(X,Y,R)=>{const e=new T.SphereGeometry(R,10,8);e.translate(X,Y,.2);sp.push(e)},a=W/2+.1,c=Hh/2+.1,nx=14,ny=21;for(let i=1;i<nx;i++)for(const k of[-1,1])ad(-a+2*a*i/nx,k*c,.042);for(let i=1;i<ny;i++)for(const k of[-1,1])ad(k*a,-c+2*c*i/ny,.042);for(const i of[-1,1])for(const k of[-1,1])ad(i*a,k*c,.12);g.add(new T.Mesh(mergeGeometries(sp),GOLD))}
+ else{bx(W+.26,Hh+.26,.12,M.woodD,0,0,.06);bx(W,Hh,.02,M.linen,0,0,.125)}const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.45}));p.position.z=gold?.145:.14;g.add(p);g.position.set(x,y,z);g.rotation.y=ry;levels[lv].g.add(g)}).catch(()=>{});
+ await Promise.all([put(3,1,7.15,7.2,11.9,Math.PI/2,3.1),put(4,1,7.15,7.2,14.8,Math.PI/2,3.1),put(5,1,19.1,5.7,22.55,-Math.PI/2,3.3,[4.7,3.7]),put(6,0,2.3,9.9,32.7,0,2.7,[2,3],true),put(1,0,5.2,9.9,32.7,0,2.7,[2,3])])}
 
 // ---------- Assemble ----------
 const furG=[0,1].flatMap(p=>[0,1,2].map(k=>furniture(k,p).group())),PP=[planPart(0),planPart(1),planPart(2)],PG=PP.map(q=>[q.b.group(),q.c.group()]),levels=[],LP=[liftPart(true),liftPart(false)],LG=LP.map(b=>b.group()),liftG=[],tyB=typical(),grB=ground(),teB=terrace();
